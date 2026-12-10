@@ -25,12 +25,6 @@ public class ArticleService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Article> listOwn(User author, Pageable pageable) {
-        return articleRepository.findByAuthorUsernameOrderByCreatedAtDesc(
-                author.getUsername(), pageable);
-    }
-
-    @Transactional(readOnly = true)
     public Article getForView(Long id, User currentUser) {
         if (currentUser == null) {
             return articleRepository.findById(id)
@@ -43,6 +37,9 @@ public class ArticleService {
 
     @Transactional
     public Article create(ArticleForm form, User author) {
+        if (!canCreate(author)) {
+            throw new AccessDeniedException("Нужна роль AUTHOR или ADMIN");
+        }
         Article article = new Article();
         article.setAuthor(author);
         applyForm(article, form);
@@ -70,13 +67,20 @@ public class ArticleService {
         articleRepository.delete(article);
     }
 
+    public boolean canCreate(User currentUser) {
+        if (currentUser == null) return false;
+        Role r = currentUser.getRole();
+        return r == Role.AUTHOR || r == Role.ADMIN;
+    }
+
     public boolean canEdit(Article article, User currentUser) {
         if (currentUser == null) return false;
-        if (currentUser.getRole() == Role.AUTHOR
+        Role r = currentUser.getRole();
+        if (r == Role.ADMIN) return true;
+        if (r == Role.AUTHOR
                 && article.getAuthor().getUsername().equals(currentUser.getUsername())) {
             return true;
         }
-        // при желании сюда можно добавить отдельную роль EDITOR
         return false;
     }
 
