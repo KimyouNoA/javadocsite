@@ -9,9 +9,10 @@ import org.springframework.context.annotation.Configuration;
 public class SanitizerConfig {
 
     @Bean
-    public PolicyFactory articlePolicyFactory(){
+    public PolicyFactory articlePolicyFactory() {
         return Sanitizers.FORMATTING
                 .and(Sanitizers.LINKS)
-                .and(Sanitizers.BLOCKS);
+                .and(Sanitizers.BLOCKS)
+                .and(Sanitizers.IMAGES);
     }
 }

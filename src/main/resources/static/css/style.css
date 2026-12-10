@@ -242,3 +242,30 @@ h1, h2, h3 { font-weight: 500; margin: 0 0 16px; }
     .form-actions { flex-direction: column-reverse; }
     .form-actions .btn { width: 100%; }
 }
+/* Quill editor */
+#quill-editor .ql-toolbar.ql-snow {
+    background: #fafafa;
+    border: 1px solid var(--divider);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-family: inherit;
+}
+#quill-editor .ql-container.ql-snow {
+    border: 1px solid var(--divider);
+    border-radius: 0 0 var(--radius) var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    background: #fff;
+}
+#quill-editor .ql-editor {
+    min-height: 300px;
+    line-height: 1.7;
+}
+#quill-editor:focus-within .ql-toolbar.ql-snow,
+#quill-editor:focus-within .ql-container.ql-snow {
+    border-color: var(--primary);
+}
+#quill-editor .ql-editor.ql-blank::before {
+    color: var(--text-secondary);
+    font-style: normal;
+}
