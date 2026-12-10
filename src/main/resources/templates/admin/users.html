@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Пользователи')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: appbar}"></header>
+
+<main class="container">
+    <div class="page-header"><h1>Управление пользователями</h1></div>
+
+    <div class="card">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+            <tr>
+                <th style="text-align:left; padding:8px;">Логин</th>
+                <th style="text-align:left; padding:8px;">Роль</th>
+                <th style="text-align:right; padding:8px;">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td style="padding:8px;" th:text="${u.username}">user</td>
+                <td style="padding:8px;" th:text="${u.role}">ROLE</td>
+                <td style="padding:8px; text-align:right;">
+                    <form th:if="${u.role.name() == 'OBSERVER'}"
+                          th:action="@{/admin/users/{id}/promote(id=${u.id})}"
+                          method="post" class="inline-form">
+                        <button type="submit" class="btn btn--primary">Сделать автором</button>
+                    </form>
+                    <form th:if="${u.role.name() == 'AUTHOR'}"
+                          th:action="@{/admin/users/{id}/demote(id=${u.id})}"
+                          method="post" class="inline-form">
+                        <button type="submit" class="btn btn--flat">В наблюдатели</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
