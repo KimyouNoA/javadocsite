@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${formTitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: appbar}"></header>
+
+<main class="container">
+    <form class="card" th:action="${formAction}" th:object="${articleForm}" method="post">
+        <h1 th:text="${formTitle}">Новая статья</h1>
+
+        <div class="form-field">
+            <label for="title">Заголовок</label>
+            <input id="title" type="text" th:field="*{title}">
+            <p class="form-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        </div>
+
+        <div class="form-field">
+            <label for="content">Текст (HTML)</label>
+            <textarea id="content" rows="16" th:field="*{content}"></textarea>
+            <p class="form-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+        </div>
+
+        <div class="form-field form-field--checkbox">
+            <label>
+                <input type="checkbox" th:field="*{visible}">
+                Опубликовать
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/articles}" class="btn btn--flat">Отмена</a>
+            <button type="submit" class="btn btn--primary">Сохранить</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

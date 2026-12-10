@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Статьи')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: appbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <h1>Статьи</h1>
+    </div>
+
+    <p th:if="${#lists.isEmpty(articles)}" class="empty">Пока нет статей.</p>
+
+    <div class="card-list">
+        <article class="card" th:each="a : ${articles}">
+            <h2 class="card__title">
+                <a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.title}">Заголовок</a>
+            </h2>
+            <p class="card__meta"
+               th:text="${a.authorUsername + ' · ' + #temporals.format(a.createdAt, 'dd.MM.yyyy')}"></p>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

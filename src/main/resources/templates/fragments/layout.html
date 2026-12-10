@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Блог</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:fragment="appbar" class="app-bar">
+    <div class="app-bar__inner">
+        <a th:href="@{/articles}" class="app-bar__brand">Блог</a>
+        <nav class="app-bar__nav">
+            <a th:href="@{/articles}">Статьи</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/articles/new}">Написать</a>
+            <span sec:authorize="isAuthenticated()"
+                  class="app-bar__user" th:text="${#authentication.name}">user</span>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}"
+                  method="post" class="inline-form">
+                <button type="submit" class="btn btn--flat">Выйти</button>
+            </form>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Войти</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <div class="footer__inner">© Блог</div>
+</footer>
+
+</body>
+</html>
