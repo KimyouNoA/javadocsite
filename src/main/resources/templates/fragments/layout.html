@@ -14,9 +14,13 @@
         <a th:href="@{/articles}" class="app-bar__brand">Блог</a>
         <nav class="app-bar__nav">
             <a th:href="@{/articles}">Статьи</a>
-            <a sec:authorize="isAuthenticated()" th:href="@{/articles/new}">Написать</a>
-            <span sec:authorize="isAuthenticated()"
-                  class="app-bar__user" th:text="${#authentication.name}">user</span>
+            <a sec:authorize="hasAnyRole('AUTHOR','ADMIN')" th:href="@{/articles/new}">Написать</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Пользователи</a>
+            <span sec:authorize="isAuthenticated()" class="app-bar__user">
+        <span th:text="${#authentication.name}">user</span>
+        <span th:with="role=${#authentication.authorities[0].authority}"
+              th:text="${' [' + role.replace('ROLE_','') + ']'}"></span>
+    </span>
             <form sec:authorize="isAuthenticated()" th:action="@{/logout}"
                   method="post" class="inline-form">
                 <button type="submit" class="btn btn--flat">Выйти</button>

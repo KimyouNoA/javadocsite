@@ -1,9 +1,11 @@
 package com.vasyan.documentation.docs.config;
 
 import com.vasyan.documentation.docs.security.CustomUserDetailsService;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -29,11 +31,19 @@ public class SecurityConfig {
         http
                 .userDetailsService(userDetailsService)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/register",
+                        // публичное
+                        .requestMatchers("/", "/login", "/register", "/access-denied",
                                 "/css/**", "/js/**", "/images/**", "/error",
                                 "/actuator/health").permitAll()
-                        .requestMatchers(org.springframework.http.HttpMethod.GET,
-                                "/articles", "/articles/{id:\\d+}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/articles", "/articles/{id:\\d+}").permitAll()
+                        // только ADMIN
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        // AUTHOR/ADMIN (URL-уровень — вторая линия обороны)
+                        .requestMatchers(HttpMethod.GET, "/articles/new").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/articles/*/edit").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/articles/*/delete").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/articles", "/articles/*").hasAnyRole("AUTHOR", "ADMIN")
+                        // всё остальное — только аутентифицированным
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -47,6 +57,10 @@ public class SecurityConfig {
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler((request, response, denied) ->
+                                response.sendRedirect(request.getContextPath() + "/access-denied"))
                 );
         return http.build();
     }
