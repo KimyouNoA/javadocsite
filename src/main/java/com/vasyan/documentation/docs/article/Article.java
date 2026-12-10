@@ -30,7 +30,8 @@ public class Article {
     private String content;
 
     @Column(nullable = false)
-    private Long author_id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Long author;
 
     @Column(nullable = false)
     @CreationTimestamp
