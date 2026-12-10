@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Регистрация')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: appbar}"></header>
+
+<main class="container container--narrow">
+    <form class="card" th:action="@{/register}" method="post">
+        <h1>Регистрация</h1>
+        <p class="form-error" th:if="${error}" th:text="${error}"></p>
+
+        <div class="form-field">
+            <label for="username">Логин</label>
+            <input id="username" type="text" name="username"
+                   th:value="${username}" required minlength="3" maxlength="80">
+        </div>
+        <div class="form-field">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" required minlength="6">
+        </div>
+        <div class="form-actions">
+            <a th:href="@{/login}" class="btn btn--flat">У меня есть аккаунт</a>
+            <button type="submit" class="btn btn--primary">Создать</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
