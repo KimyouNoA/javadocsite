@@ -8,7 +8,7 @@
     <article class="card article">
         <h1 class="article__title" th:text="${article.title}">Заголовок</h1>
         <p class="article__meta"
-           th:text="${article.authorUsername + ' · ' + #temporals.format(article.createdAt, 'dd.MM.yyyy')}"></p>
+           th:text="${article.author.username + ' · ' + #temporals.format(article.createdAt, 'dd.MM.yyyy')}"></p>
 
         <!-- Контент уже санитизирован OWASP, поэтому utext безопасен -->
         <div class="article__content" th:utext="${article.content}">Контент</div>

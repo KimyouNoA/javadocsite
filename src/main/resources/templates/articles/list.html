@@ -9,15 +9,15 @@
         <h1>Статьи</h1>
     </div>
 
-    <p th:if="${#lists.isEmpty(articles)}" class="empty">Пока нет статей.</p>
+    <p th:if="${#lists.isEmpty(articles.content)}" class="empty">Пока нет статей.</p>
 
     <div class="card-list">
-        <article class="card" th:each="a : ${articles}">
+        <article class="card" th:each="a : ${articles.content}">
             <h2 class="card__title">
                 <a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.title}">Заголовок</a>
             </h2>
             <p class="card__meta"
-               th:text="${a.authorUsername + ' · ' + #temporals.format(a.createdAt, 'dd.MM.yyyy')}"></p>
+               th:text="${a.author.username + ' · ' + #temporals.format(a.createdAt, 'dd.MM.yyyy')}"></p>
         </article>
     </div>
 </main>
